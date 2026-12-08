@@ -66,6 +66,7 @@
   .h-pay { color: var(--y); font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
   .lang { color: var(--g-300); font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px; }
   .lang i { width: 20px; height: 14px; border-radius: 3px; background: linear-gradient(180deg, #2F6BDB 50%, #FFD43B 50%); display: inline-block; }
+  .nav-m { display: none; }
   .burger { display: none; width: 44px; height: 44px; background: none; border: none; cursor: pointer; position: relative; }
   .burger span, .burger span::before, .burger span::after { content: ''; position: absolute; left: 8px; width: 28px; height: 3px; border-radius: 3px; background: var(--y); transition: .3s; }
   .burger span { top: 20px; }
@@ -303,6 +304,9 @@
     .nav { display: none; }
     .burger { display: block; }
     .nav.open { display: flex; flex-direction: column; gap: 0; position: absolute; top: 76px; left: 0; right: 0; background: var(--black); padding: 8px 20px 20px; border-bottom: 1px solid rgba(253,228,127,.35); }
+    .nav.open .nav-m { display: block; }
+    .nav.open .nav-login { color: var(--y); }
+    .coin-2 { display: none; }
     .nav.open a { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 14px; }
     .hero { padding: 40px 0 70px; }
     .hero .container, .about .container, .steps-layout, .pay-grid { grid-template-columns: 1fr; }
@@ -352,6 +356,8 @@
       <a href="#pay">Як сплатити</a>
       <a href="#reviews">Відгуки</a>
       <a href="#faq">Питання та відповіді</a>
+      <a href="#pay" class="nav-m">Сплатити</a>
+      <a href="#" class="nav-m nav-login">Вхід</a>
     </nav>
     <div class="h-actions">
       <a href="#pay" class="h-pay">Сплатити</a>
