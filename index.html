@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CredCapital — кредит онлайн на картку у гривні 24/7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --y: #FDE47F;
+    --y-light: #FFF3C2;
+    --y-pale: #FFFAE8;
+    --y-deep: #F2B740;
+    --black: #111111;
+    --dark: #1A1A1A;
+    --dark-2: #232323;
+    --dark-3: #2E2E2E;
+    --g-700: #4F4F4F;
+    --g-500: #707070;
+    --g-400: #9A9A9A;
+    --g-300: #C8C8C8;
+    --g-200: #E4E4E4;
+    --g-100: #F0F0F0;
+    --g-50: #F6F6F5;
+    --white: #fff;
+    --grad-y: linear-gradient(135deg, #FFF1A6 0%, #FDE47F 40%, #F2B740 100%);
+    --grad-dark: linear-gradient(160deg, #2E2E2E 0%, #1A1A1A 45%, #0B0B0B 100%);
+    --grad-gray: linear-gradient(135deg, #8A8A8A 0%, #4F4F4F 50%, #1A1A1A 100%);
+    --r: 22px;
+    --shadow: 0 24px 50px -24px rgba(0,0,0,.35);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body { font-family: 'Manrope', system-ui, sans-serif; color: var(--black); background: var(--white); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; }
+  .container { width: min(1200px, 100% - 40px); margin-inline: auto; }
+  .mark-hl { background: var(--grad-y); color: var(--black); padding: 0 .22em; border-radius: 8px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 30px; border-radius: 14px; font-weight: 800; font-size: 15px; border: none; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s, color .2s; text-transform: uppercase; letter-spacing: .03em; }
+  .btn-y { background: var(--grad-y); color: var(--black); box-shadow: 0 12px 28px -12px rgba(242,183,64,.8); }
+  .btn-y:hover { transform: translateY(-2px); box-shadow: 0 18px 32px -12px rgba(242,183,64,.95); }
+  .btn-outline { background: transparent; color: var(--y); border: 1.5px solid var(--y); }
+  .btn-outline:hover { background: var(--y); color: var(--black); }
+  .btn-dark { background: var(--black); color: var(--white); }
+  .btn-dark:hover { background: var(--dark-3); transform: translateY(-2px); }
+
+  /* Logo (recreated for dark backgrounds) */
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 24px; letter-spacing: -.02em; }
+  .logo svg { width: 38px; height: 34px; flex-shrink: 0; }
+  .logo .l1 { color: var(--white); }
+  .logo .l2 { color: var(--g-400); }
+
+  /* ---------- Header ---------- */
+  .header { position: sticky; top: 0; z-index: 60; background: rgba(17,17,17,.94); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(253,228,127,.35); }
+  .header .container { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 24px; }
+  .nav { display: flex; gap: 26px; }
+  .nav a { color: var(--g-300); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; transition: color .2s; }
+  .nav a:hover { color: var(--y); }
+  .h-actions { display: flex; align-items: center; gap: 18px; }
+  .h-actions .btn { padding: 10px 24px; font-size: 13px; border-radius: 10px; }
+  .h-pay { color: var(--y); font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+  .lang { color: var(--g-300); font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px; }
+  .lang i { width: 20px; height: 14px; border-radius: 3px; background: linear-gradient(180deg, #2F6BDB 50%, #FFD43B 50%); display: inline-block; }
+  .burger { display: none; width: 44px; height: 44px; background: none; border: none; cursor: pointer; position: relative; }
+  .burger span, .burger span::before, .burger span::after { content: ''; position: absolute; left: 8px; width: 28px; height: 3px; border-radius: 3px; background: var(--y); transition: .3s; }
+  .burger span { top: 20px; }
+  .burger span::before { top: -9px; left: 0; }
+  .burger span::after { top: 9px; left: 0; }
+  .burger.open span { background: transparent; }
+  .burger.open span::before { top: 0; transform: rotate(45deg); }
+  .burger.open span::after { top: 0; transform: rotate(-45deg); }
+
+  /* ---------- Hero ---------- */
+  .hero { background: var(--grad-dark); color: var(--white); position: relative; overflow: hidden; padding: 70px 0 170px; }
+  .hero::before { content: ''; position: absolute; width: 700px; height: 700px; border-radius: 50%; right: -180px; top: -260px; background: radial-gradient(circle, rgba(253,228,127,.22), transparent 62%); }
+  .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 140px; background: linear-gradient(180deg, transparent, rgba(253,228,127,.07)); }
+  .hero .container { display: grid; grid-template-columns: 1.05fr 1fr; gap: 50px; align-items: center; position: relative; z-index: 1; }
+  .hero h1 { font-size: clamp(36px, 5vw, 62px); line-height: 1.08; font-weight: 800; letter-spacing: -.02em; margin: 24px 0 20px; }
+  .hero h1 em { font-style: normal; background: var(--grad-y); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .sub { color: var(--g-300); font-size: 18px; max-width: 520px; margin-bottom: 34px; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-facts { display: flex; gap: 34px; margin-top: 44px; flex-wrap: wrap; }
+  .hero-facts div { display: flex; align-items: center; gap: 12px; }
+  .hero-facts .ic { width: 42px; height: 42px; border-radius: 12px; background: rgba(253,228,127,.12); display: grid; place-items: center; }
+  .hero-facts b { display: block; font-size: 17px; line-height: 1.2; }
+  .hero-facts small { color: var(--g-400); font-size: 13px; }
+
+  .hero-visual { position: relative; }
+  .hero-photo { border-radius: 32px; overflow: hidden; aspect-ratio: 4 / 4.4; background: var(--grad-y); position: relative; border: 6px solid var(--dark-3); box-shadow: 0 40px 80px -30px rgba(0,0,0,.8); }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,.5)); }
+  .hero-ring { position: absolute; width: 180px; height: 180px; border-radius: 50%; border: 26px solid var(--y); opacity: .9; right: -50px; top: -40px; z-index: -1; }
+  .coin { position: absolute; width: 74px; height: 74px; border-radius: 50%; background: var(--grad-y); display: grid; place-items: center; font-size: 34px; font-weight: 800; color: var(--black); box-shadow: inset 0 -5px 0 rgba(0,0,0,.15), 0 16px 30px -10px rgba(0,0,0,.6); animation: float 5s ease-in-out infinite; z-index: 2; }
+  .coin-1 { left: -30px; top: 40px; }
+  .coin-2 { right: 30px; bottom: -26px; width: 58px; height: 58px; font-size: 26px; animation-delay: -2s; }
+  .fcard { position: absolute; left: -46px; bottom: 60px; background: var(--white); color: var(--black); border-radius: 18px; padding: 14px 18px; display: flex; gap: 12px; align-items: center; box-shadow: 0 20px 40px -15px rgba(0,0,0,.5); z-index: 2; animation: float 5s ease-in-out infinite; animation-delay: -1s; }
+  .fcard .ic { width: 42px; height: 42px; border-radius: 12px; background: var(--y); display: grid; place-items: center; }
+  .fcard small { color: var(--g-500); font-size: 12px; display: block; }
+  .fcard b { font-size: 17px; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  /* ---------- Calculator (inside hero) ---------- */
+  .hero { padding: 50px 0 80px; }
+  .hero .calc { grid-template-columns: 1fr; gap: 8px; border-width: 6px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.8); position: relative; }
+  .hero .calc-main { padding: 22px 24px 18px; }
+  .calc-title { color: var(--black); display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 800; font-size: 18px; margin-bottom: 20px; }
+  .calc-title span { background: var(--y-light); color: var(--black); font-size: 13px; padding: 5px 12px; border-radius: 100px; white-space: nowrap; }
+  .hero .calc-row + .calc-row { margin-top: 18px; }
+  .hero .calc-side { padding: 18px 24px 22px; gap: 12px; }
+  .hero .calc-line { padding: 7px 0; }
+  .hero .calc-limits { margin-top: 4px; }
+  .hero .container { align-items: center; }
+  .coin-1 { left: -28px; top: -28px; }
+  .calc { background: var(--white); border-radius: 28px; padding: 10px; box-shadow: 0 30px 70px -30px rgba(0,0,0,.45); border: 8px solid var(--dark-3); display: grid; grid-template-columns: 1.5fr 1fr; }
+  .calc-main { padding: 26px 30px; }
+  .calc-tabs { display: flex; gap: 8px; background: var(--g-50); border-radius: 14px; padding: 6px; margin-bottom: 26px; }
+  .calc-tab { flex: 1; border: none; background: transparent; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 14px; color: var(--g-500); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: .2s; }
+  .calc-tab.active { background: var(--grad-y); color: var(--black); box-shadow: 0 8px 18px -10px rgba(242,183,64,.9); }
+  .calc-row + .calc-row { margin-top: 26px; }
+  .calc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-weight: 700; color: var(--g-700); }
+  .calc-val { display: flex; align-items: center; gap: 8px; }
+  .calc-val input { width: 120px; text-align: center; font: 800 20px 'Manrope', sans-serif; border: 1.5px solid var(--g-200); border-radius: 100px; padding: 6px 12px; outline: none; }
+  .calc-val input:focus { border-color: var(--y-deep); }
+  .calc-val span { font-weight: 700; color: var(--g-500); min-width: 34px; }
+  .calc-limits { display: flex; justify-content: space-between; color: var(--g-400); font-size: 13px; font-weight: 600; margin-top: 8px; }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 8px; background: var(--g-100); outline: none; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: var(--black); border: 6px solid var(--y); cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,.3); }
+  input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: var(--black); border: 6px solid var(--y); cursor: pointer; }
+  .calc-side { background: var(--grad-dark); color: var(--white); border-radius: 20px; padding: 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+  .calc-side h4 { font-size: 15px; color: var(--g-400); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  .calc-line { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed rgba(255,255,255,.12); color: var(--g-300); }
+  .calc-line b { color: var(--white); }
+  .calc-line.total b { color: var(--y); font-size: 22px; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 100px 0; }
+  .s-gray { background: var(--g-50); }
+  .s-head { text-align: center; max-width: 720px; margin: 0 auto 56px; }
+  .s-head h2 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.2; font-weight: 800; letter-spacing: -.02em; margin-bottom: 14px; }
+  .s-head p { color: var(--g-500); font-size: 17px; }
+
+  /* About */
+  .about .container { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center; }
+  .about h2 { font-size: clamp(26px, 3vw, 38px); line-height: 1.25; font-weight: 800; margin-bottom: 18px; }
+  .about p { color: var(--g-500); margin-bottom: 16px; }
+  .app-box { border: 1.5px solid var(--g-200); border-radius: var(--r); padding: 24px; margin-top: 28px; background: var(--white); }
+  .app-box p { color: var(--g-700); font-weight: 600; margin-bottom: 16px; }
+  .app-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .app-btns .btn { flex: 1; min-width: 200px; font-size: 13px; }
+  .phone { width: 290px; height: 580px; margin: 0 auto; border-radius: 46px; background: var(--black); padding: 12px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.55), inset 0 0 0 2px #3a3a3a; position: relative; }
+  .phone::before { content: ''; position: absolute; top: 22px; left: 50%; transform: translateX(-50%); width: 90px; height: 24px; border-radius: 20px; background: var(--black); z-index: 2; }
+  .screen { width: 100%; height: 100%; border-radius: 36px; background: var(--grad-dark); overflow: hidden; padding: 60px 18px 18px; color: var(--white); display: flex; flex-direction: column; gap: 14px; }
+  .screen .hello { font-size: 13px; color: var(--g-400); }
+  .screen .bal { background: var(--grad-y); color: var(--black); border-radius: 18px; padding: 18px; }
+  .screen .bal small { font-weight: 700; font-size: 12px; opacity: .7; }
+  .screen .bal b { display: block; font-size: 28px; font-weight: 800; }
+  .screen .bal span { font-size: 12px; font-weight: 700; }
+  .screen .row { background: rgba(255,255,255,.06); border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; font-size: 13px; }
+  .screen .row b { color: var(--y); }
+  .screen .sbtn { margin-top: auto; background: var(--grad-y); color: var(--black); text-align: center; border-radius: 14px; padding: 14px; font-weight: 800; font-size: 13px; }
+
+  /* Benefits */
+  .benefits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .benefit { background: var(--white); border-radius: var(--r); padding: 30px 26px; border: 1px solid var(--g-100); transition: transform .3s, box-shadow .3s; }
+  .benefit:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .benefit .ic { width: 56px; height: 56px; border-radius: 16px; background: var(--grad-y); display: grid; place-items: center; margin-bottom: 20px; }
+  .benefit.dark { background: var(--grad-dark); color: var(--white); border-color: transparent; }
+  .benefit.dark p { color: var(--g-300); }
+  .benefit h3 { font-size: 19px; margin-bottom: 8px; }
+  .benefit p { color: var(--g-500); font-size: 15px; }
+
+  /* Steps */
+  .steps-layout { display: grid; grid-template-columns: 1fr 1.25fr; gap: 50px; align-items: center; }
+  .tablet { position: relative; aspect-ratio: 1 / .85; }
+  .tablet-body { position: absolute; inset: 8% 4% 12% 4%; background: var(--grad-dark); border-radius: 30px; transform: perspective(900px) rotateY(16deg) rotateX(6deg) rotate(-6deg); box-shadow: 30px 40px 60px -20px rgba(0,0,0,.4); padding: 18px; }
+  .tablet-screen { width: 100%; height: 100%; border-radius: 18px; background: linear-gradient(160deg, #fff 0%, var(--y-pale) 100%); display: flex; align-items: center; justify-content: center; gap: 24px; position: relative; }
+  .tablet-screen .tcoin { width: 96px; height: 96px; border-radius: 50%; background: var(--grad-y); display: grid; place-items: center; font-weight: 800; font-size: 44px; box-shadow: inset 0 -6px 0 rgba(0,0,0,.12); }
+  .tablet-screen .tcard { width: 120px; height: 78px; border-radius: 12px; background: var(--grad-gray); position: relative; box-shadow: 0 10px 20px -8px rgba(0,0,0,.4); }
+  .tablet-screen .tcard::before { content: ''; position: absolute; left: 12px; top: 22px; width: 22px; height: 16px; border-radius: 4px; background: var(--y); }
+  .tablet-screen .tcard::after { content: '•••• 4821'; position: absolute; left: 12px; bottom: 10px; font-size: 11px; color: #ddd; letter-spacing: .08em; }
+  .tablet-screen .arrow { font-size: 28px; color: var(--y-deep); font-weight: 800; }
+  .tablet-screen .tlabel { position: absolute; top: 16px; left: 18px; font-weight: 800; font-size: 13px; color: var(--g-700); }
+  .steps-list { display: grid; gap: 14px; }
+  .step { background: var(--g-50); border-radius: 18px; padding: 22px 26px; display: flex; gap: 20px; align-items: flex-start; transition: background .3s, transform .3s; border: 1px solid transparent; }
+  .step:nth-child(even) { margin-left: 40px; }
+  .step:hover { background: var(--y-pale); border-color: var(--y); transform: translateX(6px); }
+  .step .n { flex-shrink: 0; width: 46px; height: 46px; border-radius: 14px; background: var(--black); color: var(--y); display: grid; place-items: center; font-weight: 800; }
+  .step h3 { font-size: 18px; margin-bottom: 4px; }
+  .step p { color: var(--g-500); font-size: 15px; }
+  .step p b { color: var(--black); }
+
+  /* Pay */
+  .pay-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; align-items: stretch; }
+  .pay-stat { background: var(--grad-dark); border-radius: var(--r); padding: 34px; color: var(--white); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 18px; }
+  .donut { width: 180px; height: 180px; border-radius: 50%; background: conic-gradient(var(--y-deep) 0 0%, var(--y) 0 85%, #3a3a3a 85% 100%); display: grid; place-items: center; position: relative; }
+  .donut::before { content: ''; position: absolute; inset: 22px; border-radius: 50%; background: var(--dark); }
+  .donut div { position: relative; }
+  .donut b { font-size: 40px; display: block; line-height: 1; }
+  .donut small { color: var(--g-400); font-size: 12px; }
+  .pay-stat p { color: var(--g-300); font-size: 15px; }
+  .pay-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .pay-card { background: var(--white); border-radius: 18px; padding: 24px; border: 1px solid var(--g-100); display: flex; flex-direction: column; gap: 10px; }
+  .pay-card .ic { width: 48px; height: 48px; border-radius: 14px; background: var(--y-light); display: grid; place-items: center; }
+  .pay-card h3 { font-size: 17px; }
+  .pay-card p { color: var(--g-500); font-size: 14px; }
+  .pay-card.wide { grid-column: span 3; flex-direction: row; align-items: center; justify-content: space-between; background: var(--grad-y); border: none; }
+  .pay-card.wide p { color: var(--g-700); font-size: 15px; }
+
+  /* Referral */
+  .levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .level { background: var(--white); border-radius: var(--r); overflow: hidden; border: 1px solid var(--g-100); transition: transform .3s, box-shadow .3s; }
+  .level:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .level-top { background: var(--grad-dark); color: var(--y); text-align: center; padding: 10px; font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; }
+  .level-body { padding: 24px; }
+  .level-body b { font-size: 32px; font-weight: 800; display: block; margin-bottom: 8px; }
+  .level-body p { color: var(--g-500); font-size: 14px; }
+  .center-cta { text-align: center; margin-top: 40px; }
+  .center-cta p { color: var(--g-500); margin-bottom: 18px; }
+
+  /* Promotions */
+  .promos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .promo { background: var(--white); border-radius: var(--r); overflow: hidden; box-shadow: 0 10px 30px -20px rgba(0,0,0,.3); display: flex; flex-direction: column; transition: transform .3s; }
+  .promo:hover { transform: translateY(-6px); }
+  .promo-img { height: 190px; display: grid; place-items: center; position: relative; overflow: hidden; }
+  .promo-img strong { font-size: 64px; font-weight: 800; letter-spacing: -.03em; position: relative; }
+  .promo-img.p1 { background: var(--grad-y); }
+  .promo-img.p2 { background: var(--grad-dark); color: var(--y); }
+  .promo-img.p3 { background: var(--grad-gray); color: var(--white); }
+  .promo-img::after { content: ''; position: absolute; width: 220px; height: 220px; border-radius: 50%; border: 34px solid rgba(255,255,255,.12); right: -70px; bottom: -110px; }
+  .promo-body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .promo-body h3 { font-size: 18px; line-height: 1.35; }
+  .promo-meta { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--g-500); flex-wrap: wrap; }
+  .tag { background: #E8F6E8; color: #2E7D32; padding: 4px 10px; border-radius: 100px; font-weight: 700; font-size: 12px; }
+  .promo-body a { margin-top: auto; color: var(--y-deep); font-weight: 800; }
+
+  /* Reviews */
+  .reviews-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 72px) / 4); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; scrollbar-width: none; }
+  .reviews-track::-webkit-scrollbar { display: none; }
+  .review { scroll-snap-align: start; background: var(--white); border-radius: var(--r); padding: 28px; border: 1px solid var(--g-100); display: flex; flex-direction: column; }
+  .review .stars { color: var(--y-deep); letter-spacing: 2px; margin-bottom: 12px; }
+  .review p { color: var(--g-700); font-size: 15px; flex: 1; margin-bottom: 20px; }
+  .review .who { display: flex; gap: 12px; align-items: center; }
+  .review .av { width: 44px; height: 44px; border-radius: 50%; background: var(--grad-dark); color: var(--y); display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+  .review .who small { color: var(--g-400); display: block; font-size: 13px; }
+  .slider-nav { display: flex; justify-content: center; gap: 12px; margin-top: 30px; }
+  .slider-nav button { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--g-300); background: var(--white); cursor: pointer; font-size: 20px; transition: .2s; }
+  .slider-nav button:hover { background: var(--black); color: var(--y); border-color: var(--black); }
+
+  /* FAQ */
+  .faq-wrap { max-width: 860px; margin: 0 auto; }
+  .faq-item { background: var(--white); border-radius: 18px; margin-bottom: 12px; border: 1px solid var(--g-100); overflow: hidden; transition: border-color .3s; }
+  .faq-item.open { border-color: var(--y); }
+  .faq-q { width: 100%; background: none; border: none; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 26px; font-size: 17px; font-weight: 700; color: var(--black); }
+  .faq-q .pm { width: 34px; height: 34px; border-radius: 10px; background: var(--g-100); flex-shrink: 0; position: relative; transition: background .3s; }
+  .faq-q .pm::before, .faq-q .pm::after { content: ''; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; background: var(--black); transform: translate(-50%, -50%); }
+  .faq-q .pm::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .3s; }
+  .faq-item.open .pm { background: var(--y); }
+  .faq-item.open .pm::after { transform: translate(-50%, -50%) rotate(0); }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+  .faq-a p { color: var(--g-500); padding: 0 26px 22px; }
+
+
+  /* Footer */
+  .footer { background: var(--black); color: var(--g-300); padding: 70px 0 30px; }
+  .f-text { text-align: center; max-width: 900px; margin: 0 auto 30px; font-size: 15px; }
+  .f-text b { color: var(--y); }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 50px; }
+  .tags a { border: 1px solid rgba(253,228,127,.35); color: var(--g-300); border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 600; transition: .2s; }
+  .tags a:hover { background: var(--y); color: var(--black); }
+  .f-grid { display: grid; grid-template-columns: 1.1fr .8fr 1.4fr; gap: 40px; padding: 40px 0; border-top: 1px solid rgba(255,255,255,.08); border-bottom: 1px solid rgba(255,255,255,.08); }
+  .f-grid p { font-size: 14px; margin-top: 14px; }
+  .f-grid h5 { color: var(--white); font-size: 14px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 14px; }
+  .f-grid ul { list-style: none; display: grid; gap: 8px; font-size: 14px; }
+  .f-grid ul a:hover { color: var(--y); }
+  .f-phone { font-size: 24px; font-weight: 800; color: var(--y); display: block; }
+  .f-overdue { font-size: 14px; margin: 22px 0 12px; color: var(--g-300); }
+  .f-contacts { display: flex; gap: 22px; flex-wrap: wrap; }
+  .f-contact { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
+  .f-contact div { display: grid; gap: 2px; }
+  .f-contact a { color: var(--y-light); text-decoration: underline; text-underline-offset: 3px; }
+  .f-contact a:hover { color: var(--y); }
+  .f-ic { width: 30px; height: 30px; border-radius: 50%; background: var(--grad-y); display: grid; place-items: center; flex-shrink: 0; }
+  .f-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 24px; font-size: 13px; color: var(--g-500); }
+
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s, transform .7s; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* Responsive */
+  @media (max-width: 1100px) {
+    .nav { gap: 18px; }
+    .h-pay, .lang { display: none; }
+    .benefits, .levels { grid-template-columns: repeat(2, 1fr); }
+    .reviews-track { grid-auto-columns: calc((100% - 24px) / 2); }
+  }
+  @media (max-width: 920px) {
+    .nav { display: none; }
+    .burger { display: block; }
+    .nav.open { display: flex; flex-direction: column; gap: 0; position: absolute; top: 76px; left: 0; right: 0; background: var(--black); padding: 8px 20px 20px; border-bottom: 1px solid rgba(253,228,127,.35); }
+    .nav.open a { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 14px; }
+    .hero { padding: 40px 0 70px; }
+    .hero .container, .about .container, .steps-layout, .pay-grid { grid-template-columns: 1fr; }
+    .hero-visual { max-width: 460px; margin: 20px auto 0; width: 100%; }
+    .fcard { left: -10px; } .coin-1 { left: -10px; }
+    .calc { grid-template-columns: 1fr; }
+    .step:nth-child(even) { margin-left: 0; }
+    .tablet { max-width: 460px; margin: 0 auto; width: 100%; }
+    .promos { grid-template-columns: 1fr 1fr; }
+    .f-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 70px 0; }
+    .h-actions .btn { display: none; }
+    .benefits, .levels, .promos, .pay-cards { grid-template-columns: 1fr; }
+    .pay-card.wide { grid-column: auto; flex-direction: column; align-items: flex-start; gap: 14px; }
+    .reviews-track { grid-auto-columns: 88%; }
+    .calc-main, .calc-side { padding: 20px; }
+    .calc-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .calc-tab { font-size: 12px; }
+    .f-grid { grid-template-columns: 1fr; }
+    .f-contacts { gap: 14px; flex-wrap: nowrap; }
+    .f-contact { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="lgY" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F2B740"/><stop offset="1" stop-color="#FFF0A0"/></linearGradient>
+    <linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9A9A9A"/><stop offset="1" stop-color="#4F4F4F"/></linearGradient>
+    <symbol id="logoMark" viewBox="0 0 40 36">
+      <path d="M38 4 C34 1 31 0 26 0 H18 C8 0 1 7 1 17 C1 20 2 22 3 24 C5 15 11 9 19 9 H26 C31 9 34 8 38 4Z" fill="url(#lgY)"/>
+      <path d="M38 32 C34 35 31 36 26 36 H18 C8 36 1 29 1 19 C1 17 2 15 3 13 C5 22 11 27 19 27 H26 C31 27 34 28 38 32Z" fill="url(#lgG)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ HEADER ============ -->
+<header class="header">
+  <div class="container">
+    <a href="#top" class="logo" aria-label="CredCapital"><svg><use href="#logoMark"/></svg><span><span class="l1">Cred</span><span class="l2">Capital</span></span></a>
+    <nav class="nav" id="nav">
+      <a href="#about">Про нас</a>
+      <a href="#steps">Як отримати</a>
+      <a href="#pay">Як сплатити</a>
+      <a href="#reviews">Відгуки</a>
+      <a href="#faq">Питання та відповіді</a>
+    </nav>
+    <div class="h-actions">
+      <a href="#pay" class="h-pay">Сплатити</a>
+      <a href="#" class="btn btn-y">Вхід</a>
+      <span class="lang"><i></i>UA</span>
+      <button class="burger" id="burger" aria-label="Меню"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="container">
+    <div>
+      <h1>Кредит онлайн на картку — <em>цілодобово</em></h1>
+      <p class="sub">Від 4&nbsp;100 до 61&nbsp;500 ₴ на картку будь-якого українського банку за 15 хвилин. Без довідок, поручителів і візитів до відділення — лише паспорт та ІПН.</p>
+      <div class="hero-btns">
+        <a href="#calc" class="btn btn-y">Отримати позику
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>      </div>
+      <div class="hero-facts">
+        <div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FDE47F" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>15 хвилин</b><small>до зарахування</small></span></div>
+        <div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FDE47F" stroke-width="2.2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>98%</b><small>схвалених заявок</small></span></div>
+        <div><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FDE47F" stroke-width="2.2" stroke-linecap="round"><path d="M12 2 4 6v6c0 5 3.5 9 8 10 4.5-1 8-5 8-10V6z"/></svg></span><span><b>24/7</b><small>без вихідних</small></span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-ring"></div>
+      <div class="coin coin-1">₴</div>
+      <div class="coin coin-2">₴</div>
+      <div class="calc" id="calc">
+      <div class="calc-main">
+        <div class="calc-title">Розрахуйте свою позику <span>0,5% / день</span></div>
+        <div class="calc-row">
+          <div class="calc-head">Сума позики:
+            <div class="calc-val"><input type="number" id="amountIn" value="10000"><span>₴</span></div>
+          </div>
+          <input type="range" id="amount" min="4100" max="61500" step="100" value="10000">
+          <div class="calc-limits"><span>4 100 ₴</span><span>61 500 ₴</span></div>
+        </div>
+        <div class="calc-row">
+          <div class="calc-head">Термін позики:
+            <div class="calc-val"><input type="number" id="daysIn" value="15"><span>днів</span></div>
+          </div>
+          <input type="range" id="days" min="5" max="30" step="1" value="15">
+          <div class="calc-limits"><span>5 днів</span><span>30 днів</span></div>
+        </div>
+      </div>
+      <div class="calc-side">
+        <div>
+          <div class="calc-line"><span>Повернути до:</span><b id="rDate">—</b></div>
+          <div class="calc-line total"><span>До погашення:</span><b id="rTotal">—</b></div>
+        </div>
+        <a href="#" class="btn btn-y">Отримати позику</a>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="reveal">
+      <h2><span class="mark-hl">CredCapital</span> — онлайн-кредит на картку, який працює 24/7</h2>
+      <p>Ми видаємо позики прямо на вашу банківську картку: без черг, довідок про доходи та зайвих дзвінків. Рішення приймає автоматична система за кілька хвилин — навіть уночі та у вихідні.</p>
+      <p>Доступно для громадян України віком від 18 років. Працюємо лише напряму — не передавайте свої дані третім особам і посередникам.</p>
+      <div class="app-box">
+        <p>Зареєструйтеся в особистому кабінеті та отримайте персональні умови та знижки:</p>
+        <div class="app-btns">
+          <a href="#" class="btn btn-y">Зареєструватися</a>
+          <a href="#" class="btn btn-dark">Увійти</a>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="phone">
+        <div class="screen">
+          <div class="hello">Вітаємо, Олено 👋</div>
+          <div class="bal"><small>Доступний ліміт</small><b>25 000 ₴</b><span>Ставка знижена для постійних клієнтів</span></div>
+          <div class="row"><span>Активна позика</span><b>8 000 ₴</b></div>
+          <div class="row"><span>Повернути до</span><b>22.12</b></div>
+          <div class="row"><span>Бонуси</span><b>350 ₴</b></div>
+          <div class="sbtn">ОФОРМИТИ ПОЗИКУ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BENEFITS ============ -->
+<section class="s-gray" id="benefits">
+  <div class="container">
+    <div class="s-head reveal">
+      <h2>Чому обирають <span class="mark-hl">CredCapital</span></h2>
+      <p>Прозорі умови, швидке рішення та турбота про кожного клієнта.</p>
+    </div>
+    <div class="benefits">
+      <div class="benefit reveal">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <h3>Миттєве рішення</h3><p>Автоматичний розгляд заявки за 2 хвилини, гроші на картці — за 15.</p>
+      </div>
+      <div class="benefit dark reveal">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
+        <h3>На будь-яку картку</h3><p>Зараховуємо гривні на картки Visa та Mastercard усіх банків України.</p>
+      </div>
+      <div class="benefit reveal">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg></div>
+        <h3>Мінімум документів</h3><p>Паспорт, ІПН та картка. Без довідок про доходи й поручителів.</p>
+      </div>
+      <div class="benefit dark reveal">
+        <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <h3>Захист даних</h3><p>Шифрування банківського рівня та надійне зберігання персональної інформації.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STEPS ============ -->
+<section id="steps">
+  <div class="container">
+    <div class="s-head reveal">
+      <h2>Як отримати позику <span class="mark-hl">на картку</span></h2>
+      <p>Весь процес онлайн — від реєстрації до гривень на вашій картці.</p>
+    </div>
+    <div class="steps-layout">
+      <div class="tablet reveal">
+        <div class="tablet-body">
+          <div class="tablet-screen">
+            <span class="tlabel">CredCapital · Переказ</span>
+            <div class="tcoin">₴</div>
+            <span class="arrow">→</span>
+            <div class="tcard"></div>
+          </div>
+        </div>
+      </div>
+      <div class="steps-list">
+        <div class="step reveal"><span class="n">01</span><div><h3>Реєстрація</h3><p>Створіть <b>особистий кабінет</b> на сайті або в мобільному додатку.</p></div></div>
+        <div class="step reveal"><span class="n">02</span><div><h3>Заявка</h3><p>Оберіть суму та термін у калькуляторі й <b>подайте заявку</b> — це 5 хвилин.</p></div></div>
+        <div class="step reveal"><span class="n">03</span><div><h3>Рішення</h3><p>Отримайте <b>відповідь за 2 хвилини</b> та оберіть персональний тариф.</p></div></div>
+        <div class="step reveal"><span class="n">04</span><div><h3>Картка</h3><p>Додайте <b>банківську картку</b> в особистому кабінеті в один клік.</p></div></div>
+        <div class="step reveal"><span class="n">05</span><div><h3>Гроші</h3><p>Підпишіть договір SMS-кодом — і <b>гривні вже на картці</b>.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAY ============ -->
+<section class="s-gray" id="pay">
+  <div class="container">
+    <div class="s-head reveal">
+      <h2>Як <span class="mark-hl">сплатити позику</span></h2>
+      <p>Обирайте зручний спосіб — оплата зараховується автоматично.</p>
+    </div>
+    <div class="pay-grid">
+      <div class="pay-stat reveal">
+        <div class="donut"><div><b>85%</b><small>клієнтів</small></div></div>
+        <p>сплачують позику карткою онлайн — це найшвидше й без комісії</p>
+      </div>
+      <div class="pay-cards">
+        <div class="pay-card reveal">
+          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>
+          <h3>Карткою онлайн</h3><p>В особистому кабінеті або додатку — за хвилину.</p>
+        </div>
+        <div class="pay-card reveal">
+          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-6h6v6M2 10l10-7 10 7"/></svg></span>
+          <h3>Переказ за реквізитами</h3><p>Через інтернет-банкінг або касу будь-якого банку.</p>
+        </div>
+        <div class="pay-card reveal">
+          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 6h6M9 10h6M12 18h.01"/></svg></span>
+          <h3>Термінали</h3><p>Готівкою через термінали самообслуговування.</p>
+        </div>
+        <div class="pay-card wide reveal">
+          <div><h3>Не встигаєте повернути вчасно?</h3><p>Продовжіть термін позики в кабінеті — без штрафів і зайвих переплат.</p></div>
+          <a href="#" class="btn btn-dark">Сплатити позику</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REFERRAL ============ -->
+<section id="friends">
+  <div class="container">
+    <div class="s-head reveal">
+      <h2><span class="mark-hl">CredFriends:</span> заробляйте, запрошуючи друзів</h2>
+      <p>Діліться посиланням — отримуйте винагороду у гривнях за кожного нового клієнта на чотирьох рівнях.</p>
+    </div>
+    <div class="levels">
+      <div class="level reveal"><div class="level-top">1 рівень</div><div class="level-body"><b>500 ₴</b><p>За кожного друга, який оформить позику за вашим посиланням.</p></div></div>
+      <div class="level reveal"><div class="level-top">2 рівень</div><div class="level-body"><b>100 ₴</b><p>За кожного, кого запросить ваш друг.</p></div></div>
+      <div class="level reveal"><div class="level-top">3 рівень</div><div class="level-body"><b>50 ₴</b><p>За клієнтів, яких привели друзі ваших друзів.</p></div></div>
+      <div class="level reveal"><div class="level-top">4 рівень</div><div class="level-body"><b>250 ₴</b><p>Бонус, коли ваша мережа запрошує нових учасників.</p></div></div>
+    </div>
+    <div class="center-cta reveal">
+      <p>Кількість запрошень не обмежена — винагорода нараховується на кожному рівні.</p>
+      <a href="#" class="btn btn-y">Запросити друга</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="s-gray" id="reviews">
+  <div class="container">
+    <div class="s-head reveal">
+      <h2>Відгуки <span class="mark-hl">клієнтів</span></h2>
+      <p>Понад 12 000 відгуків із середньою оцінкою 4.9 з 5.</p>
+    </div>
+    <div class="reviews-track" id="track">
+      <div class="review"><div class="stars">★★★★★</div><p>Скористалася промокодом на першу позику — переплата вийшла мінімальна. Гроші прийшли на картку Приватбанку за 10 хвилин.</p><div class="who"><span class="av">ОШ</span><div><b>Олександра Ш.</b><small>Київ</small></div></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>Ніколи раніше не брав кредитів онлайн. Оператор усе пояснив, оформив за 5 хвилин без жодних довідок. Дуже зручно!</p><div class="who"><span class="av">ВП</span><div><b>Валерій П.</b><small>Харків</small></div></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>Не встигав повернути вчасно, але продовжив термін прямо в кабінеті й закрив позику без штрафів. Дякую за гнучкість.</p><div class="who"><span class="av">ДС</span><div><b>Дмитро С.</b><small>Дніпро</small></div></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>Взяла 6 000 ₴ до зарплати на монобанк. Все прозоро: сума до повернення була відома одразу, нічого зайвого.</p><div class="who"><span class="av">АД</span><div><b>Анастасія Д.</b><small>Львів</small></div></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>Користуюся вже втретє — ліміт збільшили, а ставку знизили. Додаток працює швидко, підтримка відповідає цілодобово.</p><div class="who"><span class="av">ІК</span><div><b>Ігор К.</b><small>Одеса</small></div></div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>Запросила двох подруг за програмою CredFriends і отримала 1 000 ₴ бонусу. Приємно!</p><div class="who"><span class="av">МТ</span><div><b>Марія Т.</b><small>Вінниця</small></div></div></div>
+    </div>
+    <div class="slider-nav"><button id="prev" aria-label="Назад">←</button><button id="next" aria-label="Далі">→</button></div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="container">
+    <div class="s-head reveal">
+      <h2>Питання та <span class="mark-hl">відповіді</span></h2>
+      <p>Не знайшли відповідь? Зателефонуйте нам за номером <a href="tel:0800300513" style="font-weight:700;color:var(--black)">0-800-30-05-13</a> — ми на зв'язку 24/7.</p>
+    </div>
+    <div class="faq-wrap reveal">
+      <div class="faq-item open"><button class="faq-q">Хто може отримати позику? <span class="pm"></span></button><div class="faq-a"><p>Громадяни України від 18 років, які мають паспорт, ІПН, мобільний номер і банківську картку, оформлену на своє ім'я.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Яку суму можна отримати? <span class="pm"></span></button><div class="faq-a"><p>Від 4 100 до 61 500 ₴ на термін від 5 до 30 днів. Ставка — 0,5% на день.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Як швидко надходять гроші? <span class="pm"></span></button><div class="faq-a"><p>Рішення — до 2 хвилин. Після підписання договору гривні надходять на картку зазвичай за 5–15 хвилин.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Чи можна погасити позику достроково? <span class="pm"></span></button><div class="faq-a"><p>Так, без жодних штрафів. Нарахування здійснюються лише за фактичні дні користування.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Що робити, якщо не встигаю повернути? <span class="pm"></span></button><div class="faq-a"><p>Скористайтеся пролонгацією в особистому кабінеті або зверніться до підтримки — підберемо зручне рішення.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <p class="f-text">Компанія <b>CredCapital</b> прагне забезпечити безпеку та надійність для наших клієнтів, тому використовуємо передові технології для захисту ваших фінансових даних. Ви можете бути впевнені, що ваша персональна інформація буде надійно збережена.</p>
+    <div class="tags">
+      <a href="#">Кредит онлайн на картку 24/7</a><a href="#">Кредит без довідки про доходи</a><a href="#">Кредит з 18 років</a>
+      <a href="#">Кредит на картку Монобанку</a><a href="#">Кредит на картку Приватбанку</a><a href="#">Кредит з поганою кредитною історією</a>
+      <a href="#">Кредит до зарплати</a><a href="#">Довгостроковий кредит</a><a href="#">5000 грн у кредит</a><a href="#">10 000 грн у кредит</a>
+      <a href="#">Мікропозика на картку</a>
+    </div>
+    <div class="f-grid">
+      <div>
+        <a href="#top" class="logo"><svg><use href="#logoMark"/></svg><span><span class="l1">Cred</span><span class="l2">Capital</span></span></a>
+        <p>Швидкі та прозорі позики на картку для кожного.</p>
+      </div>
+      <div>
+        <h5>Меню</h5>
+        <ul><li><a href="#about">Про нас</a></li><li><a href="#faq">Питання та відповіді</a></li><li><a href="#pay">Сплатити</a></li></ul>
+      </div>
+      <div>
+        <h5>Контакти</h5>
+        <a href="tel:0800300513" class="f-phone">0-800-30-05-13</a>
+        <ul style="margin-top:12px"><li>Безкоштовно по Україні</li><li><a href="#">support@credcapital.ua</a></li><li>Прийом заявок: щодня, цілодобово</li></ul>
+        <p class="f-overdue">Зв'язок із менеджером з питань протермінованої позики:</p>
+        <div class="f-contacts">
+          <div class="f-contact">
+            <span class="f-ic" title="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="#111"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.4-1.5zM8.8 13.4l9.4-5.9c.4-.3.8-.1.5.2l-7.8 7-.3 3.3z"/></svg></span>
+            <div><a href="tel:+351926796231">+351926796231</a><a href="https://t.me/bc_support_1">@bc_support_1</a></div>
+          </div>
+          <div class="f-contact">
+            <span class="f-ic" title="Viber"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.5 2 3 4.5 3 10.5c0 3.3 1.1 5.5 3 6.7V21l3-2.3c1 .2 2 .3 3 .3 5.5 0 9-2.5 9-8.5S17.5 2 12 2z"/><path d="M9 7.5c.3-.3.8-.3 1 0l1 1.3c.2.3.2.7-.1 1l-.5.4c.4 1 1.2 1.8 2.2 2.2l.4-.5c.3-.3.7-.3 1-.1l1.3 1c.3.2.3.7 0 1-.7.8-1.8 1-2.8.5a8 8 0 0 1-4-4c-.4-1-.3-2.1.5-2.8z"/></svg></span>
+            <div><a href="viber://chat?number=%2B380502789181">+38(050)-278-91-81</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="f-bottom"><span>© 2026 CredCapital. Усі права захищені.</span><span>Політика конфіденційності · Умови використання</span></div>
+  </div>
+</footer>
+
+
+
+<script>
+  // Mobile menu
+  const burger = document.getElementById('burger'), nav = document.getElementById('nav');
+  burger.onclick = () => { burger.classList.toggle('open'); nav.classList.toggle('open'); };
+  nav.querySelectorAll('a').forEach(a => a.onclick = () => { burger.classList.remove('open'); nav.classList.remove('open'); });
+
+  // Calculator (demo rates — replace with real tariffs)
+  const amount = document.getElementById('amount'), days = document.getElementById('days');
+  const amountIn = document.getElementById('amountIn'), daysIn = document.getElementById('daysIn');
+  const RATE = 0.005; // 0,5% на день
+  const fmt = n => Math.round(n).toLocaleString('uk-UA').replace(/\s/g, ' ') + ' ₴';
+  function paint(r) {
+    const p = (r.value - r.min) / (r.max - r.min) * 100;
+    r.style.background = `linear-gradient(90deg, #F2B740 0%, #FDE47F ${p}%, #F0F0F0 ${p}%)`;
+  }
+  function calc() {
+    const a = +amount.value, d = +days.value;
+    amountIn.value = a; daysIn.value = d;
+    const fee = a * RATE * d;
+    const date = new Date(); date.setDate(date.getDate() + d);
+    document.getElementById('rDate').textContent = date.toLocaleDateString('uk-UA');
+    document.getElementById('rTotal').textContent = fmt(a + fee);
+    paint(amount); paint(days);
+  }
+  amount.oninput = calc; days.oninput = calc;
+  const clamp = (inp, r) => { r.value = Math.min(+r.max, Math.max(+r.min, +inp.value || +r.min)); calc(); };
+  amountIn.onchange = () => clamp(amountIn, amount);
+  daysIn.onchange = () => clamp(daysIn, days);
+  calc();
+
+  // FAQ
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const a = item.querySelector('.faq-a');
+    if (item.classList.contains('open')) a.style.maxHeight = a.scrollHeight + 'px';
+    item.querySelector('.faq-q').onclick = () => {
+      const was = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-a').style.maxHeight = null; });
+      if (!was) { item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
+    };
+  });
+
+  // Reviews slider
+  const track = document.getElementById('track');
+  const step = () => track.querySelector('.review').offsetWidth + 24;
+  document.getElementById('next').onclick = () => track.scrollBy({ left: step(), behavior: 'smooth' });
+  document.getElementById('prev').onclick = () => track.scrollBy({ left: -step(), behavior: 'smooth' });
+
+  // Reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: .1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
